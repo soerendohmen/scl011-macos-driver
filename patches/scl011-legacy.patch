@@ -1,0 +1,66 @@
+diff --git a/meson.build b/meson.build
+index 33b190f..5f1d925 100644
+--- a/meson.build
++++ b/meson.build
+@@ -19,7 +19,10 @@ conf_data = configuration_data({
+   })
+ 
+ # global arguments
+-add_global_arguments('-fvisibility=hidden', language : 'c')
++add_global_arguments(
++  '-fvisibility=hidden',
++  '-DRESPONSECODE_DEFINED_IN_WINTYPES_H',
++  language : 'c')
+ 
+ # tests for functions
+ compiler = meson.get_compiler('c')
+@@ -182,7 +185,7 @@ endif
+ find_program('perl', required : true)
+ command = [
+     find_program('src/create_Info_plist.pl'),
+-    files('src/supported_readers.txt'),
++    files('src/scl011_readers.txt'),
+     '@INPUT@',
+     '--version=' + meson.project_version(),
+     '--target=libccid' + dyn_lib_ext
+diff --git a/src/ccid.c b/src/ccid.c
+index 12bb230..73bdcd1 100644
+--- a/src/ccid.c
++++ b/src/ccid.c
+@@ -102,6 +102,7 @@ int ccid_open_hack_pre(CcidDesc * ccid_reader)
+ 			break;
+ 
+ 		case SCM_SCL011:
++		case SCM_SCL011_LEGACY:
+ 		case IDENTIV_uTrust3700F:
+ 		case IDENTIV_uTrust3701F:
+ 		case IDENTIV_uTrust4701F:
+@@ -610,6 +611,7 @@ int ccid_open_hack_post(CcidDesc * ccid_reader)
+ 		case ElatecTWN4_CCID_CDC:
+ 		case ElatecTWN4_CCID:
+ 		case SCM_SCL011:
++		case SCM_SCL011_LEGACY:
+ 		case ACS_ACR122U:
+ 			/* restore default timeout (modified in ccid_open_hack_pre()) */
+ 			ccid_descriptor->readTimeout = DEFAULT_COM_READ_TIMEOUT;
+diff --git a/src/ccid.h b/src/ccid.h
+index a22a8e1..a6b97c4 100644
+--- a/src/ccid.h
++++ b/src/ccid.h
+@@ -129,6 +129,7 @@
+ #define ElatecTWN4_CCID_CDC	0x09D80427
+ #define ElatecTWN4_CCID	0x09D80428
+ #define SCM_SCL011 0x04E65293
++#define SCM_SCL011_LEGACY 0x04E65292
+ #define HID_AVIATOR	0x076B3A21
+ #define HID_OMNIKEY_5422 0x076B5422
+ #define HID_OMNIKEY_3X21 0x076B3031 /* OMNIKEY 3121 or 3021 or 1021 */
+diff --git a/src/scl011_readers.txt b/src/scl011_readers.txt
+new file mode 100644
+index 0000000..1c919da
+--- /dev/null
++++ b/src/scl011_readers.txt
+@@ -0,0 +1,2 @@
++# Legacy SCL011 driver for USB 04E6:5292
++0x04E6:0x5292:SCM Microsystems Inc. SCL011 Contactless Reader
+
