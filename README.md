@@ -8,7 +8,7 @@ An unofficial, source-built PC/SC driver bundle for the legacy SCM Microsystems 
 - USB product ID: `5292`
 - macOS USB name: `SCL01x Contactless Reader`
 
-The current upstream CCID device list keeps this exact USB ID disabled. This project builds a narrowly scoped driver bundle that claims only `04E6:5292`, while leaving Apple's system CCID driver untouched.
+The current upstream CCID device list keeps this exact USB ID disabled. This project builds a narrowly scoped driver bundle that claims only `04E6:5292`, while leaving Apple's system CCID driver untouched. Testing confirmed that no SCL011-specific timeout or protocol patch is required; the upstream driver code remains unchanged.
 
 ## Verified configuration
 
@@ -20,6 +20,8 @@ The current upstream CCID device list keeps this exact USB ID disabled. This pro
 | Upstream CCID | 1.8.2, commit `5da2b4c8` |
 | Application | AusweisApp 2.5.4 |
 | Result | Reader and German ID card detected successfully |
+
+The comparison was repeated with a fresh Apple smart-card service process. PC/SC enumeration, connection, card status, and AusweisApp all succeeded with only the USB ID enabled. See [upstream issue #195](https://github.com/LudovicRousseau/CCID/issues/195).
 
 Other versions may work, but have not yet been confirmed.
 

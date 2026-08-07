@@ -6,7 +6,7 @@ Ein inoffizieller, lokal gebauter PC/SC-Treiber für den älteren kontaktlosen K
 - USB-Gerätekennung: `5292`
 - USB-Name unter macOS: `SCL01x Contactless Reader`
 
-Die aktuelle Geräteliste des Open-Source-CCID-Treibers führt genau diese USB-Kennung als deaktiviert. Dieses Projekt baut ein eng begrenztes Treiberpaket, das ausschließlich `04E6:5292` übernimmt. Apples eingebauter CCID-Treiber bleibt unverändert.
+Die aktuelle Geräteliste des Open-Source-CCID-Treibers führt genau diese USB-Kennung als deaktiviert. Dieses Projekt baut ein eng begrenztes Treiberpaket, das ausschließlich `04E6:5292` übernimmt. Apples eingebauter CCID-Treiber bleibt unverändert. Der Vergleichstest hat bestätigt, dass keine SCL011-spezifische Zeitlimit- oder Protokolländerung erforderlich ist; der eigentliche Upstream-Treibercode bleibt unverändert.
 
 ## Erfolgreich getestete Konfiguration
 
@@ -18,6 +18,8 @@ Die aktuelle Geräteliste des Open-Source-CCID-Treibers führt genau diese USB-K
 | CCID-Quellcode | 1.8.2, Commit `5da2b4c8` |
 | Anwendung | AusweisApp 2.5.4 |
 | Ergebnis | Leser und deutscher Personalausweis erfolgreich erkannt |
+
+Der Vergleich wurde mit einem frisch gestarteten Apple-Smartcard-Dienst wiederholt. PC/SC-Erkennung, Verbindung, Kartenstatus und AusweisApp funktionierten, obwohl ausschließlich die USB-Kennung aktiviert war. Siehe [Upstream-Ticket #195](https://github.com/LudovicRousseau/CCID/issues/195).
 
 Andere Versionen können funktionieren, wurden bislang aber nicht bestätigt.
 
