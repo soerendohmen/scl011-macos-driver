@@ -6,6 +6,8 @@ The legacy SCM Microsystems SCL011 (`04E6:5292`) is listed as disabled in `src/s
 
 I tested a narrowly scoped CCID 1.8.2 bundle on an Apple Silicon Mac running macOS 15.7.7. Adding `04E6:5292` to the generated `Info.plist` and applying the existing SCL011 timeout handling to that USB ID made the reader work through Apple's PC/SC framework and AusweisApp 2.5.4.
 
+Reproducer, installer, and complete patch: https://github.com/soerendohmen/scl011-macos-driver
+
 ## Hardware and software
 
 - Reader: SCM Microsystems Inc. SCL011 / “SCL01x Contactless Reader”
